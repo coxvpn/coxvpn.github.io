@@ -21,6 +21,24 @@
   .card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;margin-bottom:18px;backdrop-filter:blur(10px)}
   h2{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
   h2 .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(59,130,246,.18);font-size:18px}
+
+  /* Platform Tabs */
+  .tabs-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(0,0,0,.22);padding:6px;border-radius:16px;border:1px solid var(--border);margin-bottom:16px}
+  .tab-btn{
+    font-family:inherit;font-size:14.5px;font-weight:700;color:var(--muted);
+    background:transparent;border:none;border-radius:12px;padding:11px 10px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:background .2s,color .2s,box-shadow .2s
+  }
+  .tab-btn:hover{color:var(--text)}
+  .tab-btn.active{
+    color:#fff;background:linear-gradient(135deg,#2563eb,#3b82f6);
+    box-shadow:0 6px 18px rgba(59,130,246,.38)
+  }
+  .tab-panel{display:none;animation:fadeIn .22s ease}
+  .tab-panel.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
   .btns{display:grid;gap:10px}
   a.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:14px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(135deg,#2563eb,#3b82f6);transition:transform .15s,box-shadow .15s}
   a.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(59,130,246,.4)}
@@ -48,27 +66,33 @@
   </header>
 
   <section class="card">
-    <h2><span class="ic">📱</span> اندروید</h2>
-    <div class="btns">
-      <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-universal-3.1.0.apk">دانلود نسخه عمومی</a>
-      <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-arm64-v8a-3.1.0.apk">دانلود نسخه گوشی‌های جدید</a>
-      <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-armeabi-v7a-3.1.0.apk">دانلود نسخه گوشی‌های قدیمی</a>
-      <a class="btn green" href="https://play.google.com/store/apps/details?id=uk.connectix.app.play">نصب از گوگل پلی</a>
+    <h2><span class="ic">📥</span> انتخاب سیستم‌عامل و دانلود</h2>
+    <div class="tabs-nav" role="tablist" aria-label="انتخاب سیستم‌عامل">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="android">📱 اندروید</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ios">🍎 آیفون</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="windows">💻 ویندوز</button>
     </div>
-  </section>
 
-  <section class="card">
-    <h2><span class="ic">🍎</span> آیفون (iOS)</h2>
-    <div class="btns">
-      <a class="btn dark" href="https://testflight.apple.com/join/FQkEGDfX">دانلود از AppStore</a>
-      <a class="btn ghost" href="https://drive.google.com/file/d/1ZNYhNTZCxctBvze1bEsSok4ujWjHx756/view?usp=drive_web">فیلم آموزش نصب</a>
+    <div class="tab-panel active" id="tab-android" role="tabpanel">
+      <div class="btns">
+        <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-universal-3.1.0.apk">دانلود نسخه عمومی</a>
+        <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-arm64-v8a-3.1.0.apk">دانلود نسخه گوشی‌های جدید</a>
+        <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-armeabi-v7a-3.1.0.apk">دانلود نسخه گوشی‌های قدیمی</a>
+        <a class="btn green" href="https://play.google.com/store/apps/details?id=uk.connectix.app.play">نصب از گوگل پلی</a>
+      </div>
     </div>
-  </section>
 
-  <section class="card">
-    <h2><span class="ic">💻</span> ویندوز (Windows)</h2>
-    <div class="btns">
-      <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/windows/Connectix-3.1.0.161-x64-setup.zip">دانلود نسخه ویندوز</a>
+    <div class="tab-panel" id="tab-ios" role="tabpanel">
+      <div class="btns">
+        <a class="btn dark" href="https://testflight.apple.com/join/FQkEGDfX">دانلود از AppStore</a>
+        <a class="btn ghost" href="https://drive.google.com/file/d/1ZNYhNTZCxctBvze1bEsSok4ujWjHx756/view?usp=drive_web">فیلم آموزش نصب</a>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-windows" role="tabpanel">
+      <div class="btns">
+        <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/windows/Connectix-3.1.0.161-x64-setup.zip">دانلود نسخه ویندوز</a>
+      </div>
     </div>
   </section>
 
@@ -105,5 +129,31 @@
     <a href="x/index.html" aria-label="">.</a>
   </footer>
 </div>
+
+<script>
+  (function(){
+    const btns = document.querySelectorAll('.tab-btn');
+    const panels = {
+      android: document.getElementById('tab-android'),
+      ios: document.getElementById('tab-ios'),
+      windows: document.getElementById('tab-windows')
+    };
+
+    function activateTab(key) {
+      btns.forEach(b => {
+        const isSel = b.dataset.tab === key;
+        b.classList.toggle('active', isSel);
+        b.setAttribute('aria-selected', isSel ? 'true' : 'false');
+      });
+      Object.keys(panels).forEach(k => {
+        panels[k].classList.toggle('active', k === key);
+      });
+    }
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+  })();
+</script>
 </body>
 </html>
