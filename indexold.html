@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دانلود Connectix | اندروید، آیفون و ویندوز</title>
+<meta name="description" content="دانلود آخرین نسخه Connectix برای اندروید، آیفون و ویندوز به همراه آموزش بروزرسانی کانکشن‌ها">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b1020;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);--text:#e8ecf5;--muted:#9aa4bd;--accent:#3b82f6;--accent2:#22d3ee}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;
+    background-image:radial-gradient(600px 300px at 85% -5%,rgba(59,130,246,.35),transparent),radial-gradient(500px 300px at 5% 10%,rgba(34,211,238,.18),transparent);background-repeat:no-repeat}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 28px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;margin-bottom:18px;backdrop-filter:blur(10px)}
+  h2{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  h2 .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(59,130,246,.18);font-size:18px}
+
+  /* هدر کارت دانلود: آیکون کوچک سمت راست و عنوان دانلود برنامه کنارش */
+  .dl-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .logo-sm{width:54px;height:54px;border-radius:15px;object-fit:cover;flex:none;box-shadow:0 8px 22px rgba(59,130,246,.42);border:1px solid rgba(255,255,255,.16)}
+  .dl-header h2{margin-bottom:0;font-size:19px;font-weight:800}
+
+  /* زبانه‌های سیستم‌عامل */
+  .tabs-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(0,0,0,.22);padding:6px;border-radius:16px;border:1px solid var(--border);margin-bottom:16px}
+  .tab-btn{
+    font-family:inherit;font-size:14.5px;font-weight:700;color:var(--muted);
+    background:transparent;border:none;border-radius:12px;padding:11px 10px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:background .2s,color .2s,box-shadow .2s
+  }
+  .tab-btn:hover{color:var(--text)}
+  .tab-btn.active{
+    color:#fff;background:linear-gradient(135deg,#2563eb,#3b82f6);
+    box-shadow:0 6px 18px rgba(59,130,246,.38)
+  }
+  .tab-panel{display:none;animation:fadeIn .22s ease}
+  .tab-panel.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+  .btns{display:grid;gap:10px}
+  a.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:14px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(135deg,#2563eb,#3b82f6);transition:transform .15s,box-shadow .15s}
+  a.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(59,130,246,.4)}
+  a.btn::after{content:"‹";font-size:22px;opacity:.7}
+  a.btn.featured{padding:16px 18px;font-weight:800;box-shadow:0 6px 20px rgba(37,99,235,.32);border:1px solid rgba(147,197,253,.45)}
+  a.btn.green{background:linear-gradient(135deg,#16a34a,#22c55e)}
+  a.btn.dark{background:linear-gradient(135deg,#1f2937,#374151);border:1px solid var(--border)}
+  a.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+  .badge{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.2);color:#fff;padding:2px 9px;border-radius:999px;margin-inline-start:auto}
+
+  /* کشوی ورژن‌های دیگر */
+  details.other-versions{
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:rgba(255,255,255,.03);
+    overflow:hidden;
+  }
+  details.other-versions summary{
+    list-style:none;
+    cursor:pointer;
+    padding:13px 18px;
+    font-weight:600;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    user-select:none;
+  }
+  details.other-versions summary::-webkit-details-marker{display:none}
+  details.other-versions summary::after{
+    content:"⌄";
+    font-size:18px;
+    opacity:.75;
+    transition:transform .2s;
+  }
+  details.other-versions[open] summary::after{
+    transform:rotate(180deg);
+  }
+  details.other-versions[open] summary{
+    border-bottom:1px solid var(--border);
+  }
+  .drawer-body{
+    padding:12px;
+    display:grid;
+    gap:10px;
+  }
+
+  /* بخش اطلاعیه‌ها */
+  .news-list{display:grid;gap:10px}
+  .news-item{
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:14px 16px;
+  }
+  .news-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap
+  }
+  .news-title{font-weight:700;font-size:15px;color:#fff}
+  .news-date{font-size:12px;color:var(--muted);background:rgba(255,255,255,.06);padding:2px 9px;border-radius:999px}
+  .news-text{font-size:14px;color:#cbd5e1}
+
+  .shots{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .shots img{width:260px;height:auto;border-radius:14px;border:1px solid var(--border);scroll-snap-align:center;flex:none}
+  .shots img.small{width:110px}
+  .contact{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .contact a{color:var(--text);text-decoration:none;padding:8px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card)}
+  .contact a:hover{border-color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
+  footer a{color:var(--muted);text-decoration:none;padding:0 6px}
+  footer a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="card">
+    <div class="dl-header">
+      <img class="logo-sm" src="images/icon.jpg" alt="Connectix">
+      <h2>دانلود برنامه</h2>
+    </div>
+
+    <div class="tabs-nav" role="tablist" aria-label="انتخاب سیستم‌عامل">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="android">📱 اندروید</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ios">🍎 آیفون</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="windows">💻 ویندوز</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-android" role="tabpanel">
+      <div class="btns">
+        <a class="btn featured" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-universal-3.1.0.apk"><span>دانلود نسخه عمومی</span><span class="badge">پیشنهادی</span></a>
+
+        <details class="other-versions">
+          <summary>ورژن‌های دیگر</summary>
+          <div class="drawer-body">
+            <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-arm64-v8a-3.1.0.apk">دانلود نسخه گوشی‌های جدید</a>
+            <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-armeabi-v7a-3.1.0.apk">دانلود نسخه گوشی‌های قدیمی</a>
+          </div>
+        </details>
+
+        <a class="btn green" href="https://play.google.com/store/apps/details?id=uk.connectix.app.play">نصب از گوگل پلی</a>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-ios" role="tabpanel">
+      <div class="btns">
+        <a class="btn dark featured" href="https://testflight.apple.com/join/FQkEGDfX"><span>دانلود از AppStore</span><span class="badge">پیشنهادی</span></a>
+        <a class="btn ghost" href="https://drive.google.com/file/d/1ZNYhNTZCxctBvze1bEsSok4ujWjHx756/view?usp=drive_web">فیلم آموزش نصب</a>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-windows" role="tabpanel">
+      <div class="btns">
+        <a class="btn featured" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/windows/Connectix-3.1.0.161-x64-setup.zip"><span>دانلود نسخه ویندوز</span><span class="badge">پیشنهادی</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== بخش اطلاعیه‌ها ====================
+       برای اضافه کردن پست جدید، کافیست یک بلوک <div class="news-item">...</div> جدید همین‌جا اضافه کنید -->
+  <section class="card" id="announcements">
+    <h2><span class="ic">📢</span> اطلاعیه‌ها</h2>
+    <div class="news-list">
+      <div class="news-item">
+        <div class="news-head">
+          <span class="news-title">انتشار نسخه جدید Connectix 3.1.0</span>
+          <span class="news-date">جدید</span>
+        </div>
+        <p class="news-text">آخرین نسخه برنامه برای اندروید، آیفون و ویندوز در سایت قرار گرفت. در صورت بروز اختلال، حتماً برنامه را بروزرسانی کنید.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="ic">🔄</span> آموزش بروزرسانی کانکشن‌ها</h2>
+    <div class="shots">
+      <img src="https://github.com/user-attachments/assets/eb901c7d-3b8b-4645-8870-6fe932519d5d" alt="مرحله ۱" loading="lazy">
+      <img src="https://github.com/user-attachments/assets/ddcc941e-1d23-4c67-bd18-94510b28e6ba" alt="مرحله ۲" loading="lazy">
+      <img src="https://github.com/user-attachments/assets/345fe813-c406-4f50-9434-6eee3f8cd9af" alt="مرحله ۳" loading="lazy">
+      <img src="https://github.com/user-attachments/assets/131e8f66-0e29-4067-8194-11f9e6c550ae" alt="آیکون Connectix" class="small" loading="lazy">
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="ic">🔧</span> رفع ایراد اتصال</h2>
+    <div class="btns">
+      <a class="btn ghost" href="fix/index.html">آموزش رفع ایراد اتصال</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="ic">📞</span> ارتباط با ما</h2>
+    <div class="contact">
+      <a href="https://coxvpn.blogix.ir">وبلاگ</a>
+      <a href="https://ble.ir/09354811944" target="_blank" rel="noopener">بله</a>
+      <a href="https://t.me/fastfixgsm">تلگرام</a>
+      <a href="mailto:gfix4600@gmail.com">ایمیل</a>
+    </div>
+  </section>
+
+  <footer>
+    coxvpn © 2026
+    <a href="frp/index.html" aria-label="">.</a>
+    <a href="x/index.html" aria-label="">.</a>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    const btns = document.querySelectorAll('.tab-btn');
+    const panels = {
+      android: document.getElementById('tab-android'),
+      ios: document.getElementById('tab-ios'),
+      windows: document.getElementById('tab-windows')
+    };
+
+    function activateTab(key) {
+      btns.forEach(b => {
+        const isSel = b.dataset.tab === key;
+        b.classList.toggle('active', isSel);
+        b.setAttribute('aria-selected', isSel ? 'true' : 'false');
+      });
+      Object.keys(panels).forEach(k => {
+        panels[k].classList.toggle('active', k === key);
+      });
+    }
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    // تشخیص خودکار سیستم‌عامل
+    const ua = navigator.userAgent || '';
+    if (/android/i.test(ua)) {
+      activateTab('android');
+    } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+      activateTab('ios');
+    } else if (/Windows/i.test(ua)) {
+      activateTab('windows');
+    } else {
+      activateTab('android');
+    }
+  })();
+</script>
+</body>
+</html>

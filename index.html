@@ -9,18 +9,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0b1020;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);--text:#e8ecf5;--muted:#9aa4bd;--accent:#3b82f6;--accent2:#22d3ee}
+  :root{--bg:#0b1020;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);--text:#e8ecf5;--muted:#9aa4bd;--accent:#3b82f6;--accent2:#22d3ee;
+    --g1:#16a34a;--g2:#22c55e;--glow:rgba(34,197,94,.34);--sh:rgba(34,197,94,.42);--edge:rgba(134,239,172,.5);--tint:rgba(34,197,94,.16)}
+  body[data-p="ios"]{--g1:#2563eb;--g2:#3b82f6;--glow:rgba(59,130,246,.36);--sh:rgba(59,130,246,.42);--edge:rgba(147,197,253,.5);--tint:rgba(59,130,246,.16)}
+  body[data-p="windows"]{--g1:#ea580c;--g2:#f97316;--glow:rgba(249,115,22,.34);--sh:rgba(249,115,22,.42);--edge:rgba(253,186,116,.5);--tint:rgba(249,115,22,.16)}
   *{box-sizing:border-box;margin:0}
   body{font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;
-    background-image:radial-gradient(600px 300px at 85% -5%,rgba(59,130,246,.35),transparent),radial-gradient(500px 300px at 5% 10%,rgba(34,211,238,.18),transparent);background-repeat:no-repeat}
+    background-image:radial-gradient(600px 300px at 85% -5%,var(--glow),transparent),radial-gradient(500px 300px at 5% 10%,rgba(34,211,238,.18),transparent);background-repeat:no-repeat;transition:background-color .3s}
   .wrap{max-width:760px;margin:0 auto;padding:28px 18px 28px}
+  .hero{position:relative;height:190px;border-radius:22px;overflow:hidden;margin-bottom:18px;border:1px solid var(--border)}
+  .hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:68% 55%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,16,32,.5),transparent 55%)}
+  @media (min-width:600px){.hero{height:240px}}
   .card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;margin-bottom:18px;backdrop-filter:blur(10px)}
   h2{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-  h2 .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(59,130,246,.18);font-size:18px}
+  h2 .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ic,rgba(59,130,246,.18));font-size:18px}
+  .c-orange{--ic:rgba(249,115,22,.22)}.c-purple{--ic:rgba(168,85,247,.24)}.c-pink{--ic:rgba(236,72,153,.22)}.c-cyan{--ic:rgba(34,211,238,.2)}
 
   /* هدر کارت دانلود: آیکون کوچک سمت راست و عنوان دانلود برنامه کنارش */
   .dl-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-  .logo-sm{width:54px;height:54px;border-radius:15px;object-fit:cover;flex:none;box-shadow:0 8px 22px rgba(59,130,246,.42);border:1px solid rgba(255,255,255,.16)}
+  .logo-sm{width:54px;height:54px;border-radius:15px;object-fit:cover;flex:none;box-shadow:0 8px 22px var(--sh);border:1px solid rgba(255,255,255,.16);transition:box-shadow .3s}
   .dl-header h2{margin-bottom:0;font-size:19px;font-weight:800}
 
   /* زبانه‌های سیستم‌عامل */
@@ -33,21 +41,21 @@
   }
   .tab-btn:hover{color:var(--text)}
   .tab-btn.active{
-    color:#fff;background:linear-gradient(135deg,#2563eb,#3b82f6);
-    box-shadow:0 6px 18px rgba(59,130,246,.38)
+    color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));
+    box-shadow:0 6px 18px var(--sh)
   }
   .tab-panel{display:none;animation:fadeIn .22s ease}
   .tab-panel.active{display:block}
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 
   .btns{display:grid;gap:10px}
-  a.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:14px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(135deg,#2563eb,#3b82f6);transition:transform .15s,box-shadow .15s}
-  a.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(59,130,246,.4)}
+  a.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:14px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(135deg,var(--g1),var(--g2));transition:transform .15s,box-shadow .15s}
+  a.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px var(--sh)}
   a.btn::after{content:"‹";font-size:22px;opacity:.7}
-  a.btn.featured{padding:16px 18px;font-weight:800;box-shadow:0 6px 20px rgba(37,99,235,.32);border:1px solid rgba(147,197,253,.45)}
-  a.btn.green{background:linear-gradient(135deg,#16a34a,#22c55e)}
-  a.btn.dark{background:linear-gradient(135deg,#1f2937,#374151);border:1px solid var(--border)}
-  a.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+  a.btn.featured{padding:16px 18px;font-weight:800;box-shadow:0 6px 20px var(--sh);border:1px solid var(--edge)}
+  a.btn.play{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+  a.btn.play:hover{box-shadow:0 8px 22px rgba(168,85,247,.42)}
+  a.btn.ghost{background:var(--tint);border:1px solid var(--edge);color:var(--text)}
   .badge{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.2);color:#fff;padding:2px 9px;border-radius:999px;margin-inline-start:auto}
 
   /* کشوی ورژن‌های دیگر */
@@ -106,15 +114,20 @@
   .shots img{width:260px;height:auto;border-radius:14px;border:1px solid var(--border);scroll-snap-align:center;flex:none}
   .shots img.small{width:110px}
   .contact{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-  .contact a{color:var(--text);text-decoration:none;padding:8px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card)}
-  .contact a:hover{border-color:var(--accent)}
+  .contact a{--k:#e8ecf5;color:var(--k);text-decoration:none;padding:8px 20px;border-radius:999px;font-weight:700;
+    border:1px solid color-mix(in srgb,var(--k) 45%,transparent);background:color-mix(in srgb,var(--k) 16%,transparent);
+    transition:transform .15s,box-shadow .15s}
+  .contact a:hover{transform:translateY(-2px);box-shadow:0 6px 18px color-mix(in srgb,var(--k) 35%,transparent)}
+  .contact a.k-blog{--k:#fb923c}.contact a.k-bale{--k:#34d399}.contact a.k-tg{--k:#38bdf8}.contact a.k-mail{--k:#f472b6}
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
   footer a{color:var(--muted);text-decoration:none;padding:0 6px}
   footer a:hover{color:var(--text)}
 </style>
 </head>
-<body>
+<body data-p="android">
 <div class="wrap">
+
+  <div class="hero"><img src="images/hero.jpg" width="960" height="640" alt="کفشدوزک روی غنچه گل" fetchpriority="high"></div>
 
   <section class="card">
     <div class="dl-header">
@@ -140,13 +153,13 @@
           </div>
         </details>
 
-        <a class="btn green" href="https://play.google.com/store/apps/details?id=uk.connectix.app.play">نصب از گوگل پلی</a>
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=uk.connectix.app.play">نصب از گوگل پلی</a>
       </div>
     </div>
 
     <div class="tab-panel" id="tab-ios" role="tabpanel">
       <div class="btns">
-        <a class="btn dark featured" href="https://testflight.apple.com/join/FQkEGDfX"><span>دانلود از AppStore</span><span class="badge">پیشنهادی</span></a>
+        <a class="btn featured" href="https://testflight.apple.com/join/FQkEGDfX"><span>دانلود از TestFlight</span><span class="badge">پیشنهادی</span></a>
         <a class="btn ghost" href="https://drive.google.com/file/d/1ZNYhNTZCxctBvze1bEsSok4ujWjHx756/view?usp=drive_web">فیلم آموزش نصب</a>
       </div>
     </div>
@@ -161,7 +174,7 @@
   <!-- ==================== بخش اطلاعیه‌ها ====================
        برای اضافه کردن پست جدید، کافیست یک بلوک <div class="news-item">...</div> جدید همین‌جا اضافه کنید -->
   <section class="card" id="announcements">
-    <h2><span class="ic">📢</span> اطلاعیه‌ها</h2>
+    <h2><span class="ic c-orange">📢</span> اطلاعیه‌ها</h2>
     <div class="news-list">
       <div class="news-item">
         <div class="news-head">
@@ -174,7 +187,7 @@
   </section>
 
   <section class="card">
-    <h2><span class="ic">🔄</span> آموزش بروزرسانی کانکشن‌ها</h2>
+    <h2><span class="ic c-purple">🔄</span> آموزش بروزرسانی کانکشن‌ها</h2>
     <div class="shots">
       <img src="https://github.com/user-attachments/assets/eb901c7d-3b8b-4645-8870-6fe932519d5d" alt="مرحله ۱" loading="lazy">
       <img src="https://github.com/user-attachments/assets/ddcc941e-1d23-4c67-bd18-94510b28e6ba" alt="مرحله ۲" loading="lazy">
@@ -184,19 +197,19 @@
   </section>
 
   <section class="card">
-    <h2><span class="ic">🔧</span> رفع ایراد اتصال</h2>
+    <h2><span class="ic c-pink">🔧</span> رفع ایراد اتصال</h2>
     <div class="btns">
       <a class="btn ghost" href="fix/index.html">آموزش رفع ایراد اتصال</a>
     </div>
   </section>
 
   <section class="card">
-    <h2><span class="ic">📞</span> ارتباط با ما</h2>
+    <h2><span class="ic c-cyan">📞</span> ارتباط با ما</h2>
     <div class="contact">
-      <a href="https://coxvpn.blogix.ir">وبلاگ</a>
-      <a href="https://ble.ir/09354811944" target="_blank" rel="noopener">بله</a>
-      <a href="https://t.me/fastfixgsm">تلگرام</a>
-      <a href="mailto:gfix4600@gmail.com">ایمیل</a>
+      <a class="k-blog" href="https://coxvpn.blogix.ir">وبلاگ</a>
+      <a class="k-bale" href="https://ble.ir/09354811944" target="_blank" rel="noopener">بله</a>
+      <a class="k-tg" href="https://t.me/fastfixgsm">تلگرام</a>
+      <a class="k-mail" href="mailto:gfix4600@gmail.com">ایمیل</a>
     </div>
   </section>
 
@@ -217,6 +230,7 @@
     };
 
     function activateTab(key) {
+      document.body.setAttribute('data-p', key);
       btns.forEach(b => {
         const isSel = b.dataset.tab === key;
         b.classList.toggle('active', isSel);
