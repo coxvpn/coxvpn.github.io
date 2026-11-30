@@ -17,10 +17,6 @@
   body{font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;
     background-image:radial-gradient(600px 300px at 85% -5%,var(--glow),transparent),radial-gradient(500px 300px at 5% 10%,rgba(34,211,238,.18),transparent);background-repeat:no-repeat;transition:background-color .3s}
   .wrap{max-width:760px;margin:0 auto;padding:28px 18px 28px}
-  .hero{position:relative;height:190px;border-radius:22px;overflow:hidden;margin-bottom:18px;border:1px solid var(--border)}
-  .hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:68% 55%}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,16,32,.5),transparent 55%)}
-  @media (min-width:600px){.hero{height:240px}}
   .card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;margin-bottom:18px;backdrop-filter:blur(10px)}
   h2{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
   h2 .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ic,rgba(59,130,246,.18));font-size:18px}
@@ -126,8 +122,6 @@
 </head>
 <body data-p="android">
 <div class="wrap">
-
-  <div class="hero"><img src="images/hero.jpg" width="960" height="640" alt="کفشدوزک روی غنچه گل" fetchpriority="high"></div>
 
   <section class="card">
     <div class="dl-header">
