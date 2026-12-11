@@ -28,18 +28,28 @@
   .dl-header h2{margin-bottom:0;font-size:19px;font-weight:800}
 
   /* زبانه‌های سیستم‌عامل */
-  .tabs-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(0,0,0,.22);padding:6px;border-radius:16px;border:1px solid var(--border);margin-bottom:16px}
-  .tab-btn{
-    font-family:inherit;font-size:14.5px;font-weight:700;color:var(--muted);
-    background:transparent;border:none;border-radius:12px;padding:11px 10px;
-    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
-    transition:background .2s,color .2s,box-shadow .2s
+  .tabs-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .tab-btn{--tc:#22c55e;
+    font-family:inherit;text-align:right;color:var(--text);cursor:pointer;
+    display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;
+    background:rgba(255,255,255,.05);border:1px solid var(--border);
+    transition:background .2s,border-color .2s,box-shadow .2s,transform .15s
   }
-  .tab-btn:hover{color:var(--text)}
-  .tab-btn.active{
-    color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));
-    box-shadow:0 6px 18px var(--sh)
-  }
+  .tab-btn[data-tab="ios"]{--tc:#3b82f6}
+  .tab-btn[data-tab="windows"]{--tc:#f97316}
+  .tab-btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--tc) 55%,transparent)}
+  .t-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;
+    color:var(--tc);background:color-mix(in srgb,var(--tc) 18%,transparent);transition:background .2s,color .2s}
+  .t-ic svg{width:22px;height:22px;fill:currentColor}
+  .t-tx{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.5}
+  .t-tx strong{font-size:14px;font-weight:800}
+  .t-tx small{font-size:11.5px;font-weight:400;color:var(--muted)}
+  .t-dl{flex:none;color:var(--tc);display:grid;place-items:center}
+  .t-dl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .tab-btn.active{background:color-mix(in srgb,var(--tc) 14%,transparent);
+    border-color:color-mix(in srgb,var(--tc) 70%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--tc) 35%,transparent)}
+  .tab-btn.active .t-ic{background:var(--tc);color:#fff}
+  @media (max-width:640px){.tabs-nav{grid-template-columns:1fr;gap:8px}.tab-btn{padding:10px 12px}}
   .tab-panel{display:none;animation:fadeIn .22s ease}
   .tab-panel.active{display:block}
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
@@ -48,6 +58,8 @@
   a.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:14px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(135deg,var(--g1),var(--g2));transition:transform .15s,box-shadow .15s}
   a.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px var(--sh)}
   a.btn::after{content:"‹";font-size:22px;opacity:.7}
+  a.btn.dl::after{content:"";width:22px;height:22px;font-size:0;opacity:1;background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5v10.5m0 0-4.5-4.5M12 14l4.5-4.5M6 19.5h12'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5v10.5m0 0-4.5-4.5M12 14l4.5-4.5M6 19.5h12'/%3E%3C/svg%3E") center/contain no-repeat}
   a.btn.featured{padding:16px 18px;font-weight:800;box-shadow:0 6px 20px var(--sh);border:1px solid var(--edge)}
   a.btn.play{background:linear-gradient(135deg,#7c3aed,#a855f7)}
   a.btn.play:hover{box-shadow:0 8px 22px rgba(168,85,247,.42)}
@@ -130,20 +142,29 @@
     </div>
 
     <div class="tabs-nav" role="tablist" aria-label="انتخاب سیستم‌عامل">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="android">📱 اندروید</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ios">🍎 آیفون</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="windows">💻 ویندوز</button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="android">
+        <span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18c0 .55.45 1 1 1h1v3.5a1.5 1.5 0 0 0 3 0V19h2v3.5a1.5 1.5 0 0 0 3 0V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8A1.5 1.5 0 0 0 2 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 3.5 8zm17 0A1.5 1.5 0 0 0 19 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 20.5 8zm-4.97-5.84 1.3-1.3a.5.5 0 0 0-.7-.71l-1.48 1.48A5.94 5.94 0 0 0 12 1c-.96 0-1.86.23-2.66.63L7.85.15a.5.5 0 0 0-.7.71l1.31 1.31A5.97 5.97 0 0 0 6 7h12a5.97 5.97 0 0 0-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg></span>
+        <span class="t-tx"><strong>اندروید</strong></span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ios">
+        <span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.07 1.96-.49 2.56-1.23z"/></svg></span>
+        <span class="t-tx"><strong>آیفون و آیپد</strong></span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="windows">
+        <span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v6.5H3zM11.5 4.4 21 3v8h-9.5zM3 12h7.5v6.5L3 17.5zM11.5 12H21v8l-9.5-1.4z"/></svg></span>
+        <span class="t-tx"><strong>ویندوز</strong></span>
+      </button>
     </div>
 
     <div class="tab-panel active" id="tab-android" role="tabpanel">
       <div class="btns">
-        <a class="btn featured" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-universal-3.1.0.apk"><span>دانلود نسخه عمومی</span><span class="badge">پیشنهادی</span></a>
+        <a class="btn dl featured" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-universal-3.1.0.apk"><span>دانلود نسخه عمومی</span><span class="badge">پیشنهادی</span></a>
 
         <details class="other-versions">
           <summary>ورژن‌های دیگر</summary>
           <div class="drawer-body">
-            <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-arm64-v8a-3.1.0.apk">دانلود نسخه گوشی‌های جدید</a>
-            <a class="btn" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-armeabi-v7a-3.1.0.apk">دانلود نسخه گوشی‌های قدیمی</a>
+            <a class="btn dl" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-arm64-v8a-3.1.0.apk">دانلود نسخه گوشی‌های جدید</a>
+            <a class="btn dl" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/android/Connectix-armeabi-v7a-3.1.0.apk">دانلود نسخه گوشی‌های قدیمی</a>
           </div>
         </details>
 
@@ -153,14 +174,14 @@
 
     <div class="tab-panel" id="tab-ios" role="tabpanel">
       <div class="btns">
-        <a class="btn featured" href="https://testflight.apple.com/join/FQkEGDfX"><span>دانلود از TestFlight</span></a>
+        <a class="btn dl featured" href="https://testflight.apple.com/join/FQkEGDfX"><span>دانلود از TestFlight</span></a>
         <a class="btn ghost" href="https://drive.google.com/file/d/1ZNYhNTZCxctBvze1bEsSok4ujWjHx756/view?usp=drive_web">فیلم آموزش نصب</a>
       </div>
     </div>
 
     <div class="tab-panel" id="tab-windows" role="tabpanel">
       <div class="btns">
-        <a class="btn featured" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/windows/Connectix-3.1.0.161-x64-setup.zip"><span>دانلود نسخه ویندوز</span></a>
+        <a class="btn dl featured" href="https://connect-apps.s3.ir-thr-at1.arvanstorage.ir/windows/Connectix-3.1.0.161-x64-setup.zip"><span>دانلود نسخه ویندوز</span></a>
       </div>
     </div>
   </section>
