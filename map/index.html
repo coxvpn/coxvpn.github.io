@@ -1,65 +1,41 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1267d6">
-  <title>ارسال موقعیت و باز کردن مسیر</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;
-      font-family:Tahoma,Arial,sans-serif;background:#f2f5f9;color:#172033}
-    main{width:100%;max-width:400px;background:#fff;border-radius:22px;padding:27px 22px;
-      box-shadow:0 12px 35px #15223818;text-align:center}
-    .pin{font-size:44px;margin:2px 0 12px}
-    h1{font-size:21px;margin:0 0 12px}
-    p{font-size:14px;line-height:2;color:#596579;margin:0 0 18px}
-    .dest{font-size:13px;background:#f3f6fa;padding:11px;border-radius:10px;margin-bottom:20px;direction:ltr}
-    button{width:100%;border:0;border-radius:14px;background:#1267d6;color:white;
-      padding:17px 12px;font-size:17px;font-weight:bold;cursor:pointer}
-    button:disabled{opacity:.65}
-    #status{margin-top:16px;min-height:26px;font-size:13px;color:#46556b;line-height:1.8}
-    .small{font-size:11px;color:#8791a1;margin-top:18px}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ارسال موقعیت من</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:Tahoma,sans-serif;line-height:1.8;max-width:26rem;margin:auto;padding:2rem 1.25rem;text-align:center}
+button,a{display:block;box-sizing:border-box;width:100%;padding:1rem;margin:1rem 0;border:0;border-radius:12px;background:#00875a;color:#fff;font:inherit;text-decoration:none}
+[hidden]{display:none}
+</style>
 </head>
 <body>
-  <main>
-    <div class="pin">📍</div>
-    <h1>رفتن به مقصد</h1>
-    <p>دکمه زیر را بزن و اجازه دسترسی به موقعیت مکانی را بده. مسیر از محل فعلی تو تا مقصد مشخص‌شده آماده می‌شود.</p>
-    <div class="dest">مقصد: 35.542229, 51.045076</div>
-    <button id="go">گرفتن موقعیت و باز کردن مسیر</button>
-    <div id="status" role="status"></div>
-    <div class="small">موقعیت فقط با اجازه شما دریافت می‌شود.</div>
-  </main>
+<h1>ارسال موقعیت من</h1>
+<p>با زدن دکمه، موقعیت شما در یک پیامک به شماره‌ی <bdi dir="ltr">09354811944</bdi> آماده می‌شود. تا پیامک را ارسال نکنید، چیزی فرستاده نمی‌شود.</p>
+<button id="get">گرفتن موقعیت من</button>
+<a id="sms" hidden>ارسال با پیامک</a>
+<p id="status" role="status"></p>
 <script>
-const button = document.getElementById('go');
-const status = document.getElementById('status');
-const destination = '35.542229,51.045076';
+const phone = "09354811944";
+const get = document.getElementById("get");
+const sms = document.getElementById("sms");
+const out = document.getElementById("status");
 
-button.addEventListener('click', () => {
-  if (!navigator.geolocation) {
-    status.textContent = 'مرورگر این گوشی از دریافت موقعیت مکانی پشتیبانی نمی‌کند.';
-    return;
-  }
-  button.disabled = true;
-  status.textContent = 'در حال دریافت موقعیت مکانی… درخواست اجازه را تأیید کن.';
-  navigator.geolocation.getCurrentPosition(pos => {
-    const origin = `${pos.coords.latitude},${pos.coords.longitude}`;
-    const routeUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
-    status.textContent = 'مبدأ پیدا شد؛ در حال باز کردن مسیر…';
-    window.location.href = routeUrl;
-    button.disabled = false;
-  }, err => {
-    const messages = {
-      1: 'اجازه دسترسی به موقعیت مکانی داده نشد. مجوز Location را فعال کن.',
-      2: 'موقعیت پیدا نشد. GPS و اینترنت را روشن کن و دوباره تلاش کن.',
-      3: 'دریافت موقعیت طول کشید. دوباره تلاش کن.'
-    };
-    status.textContent = messages[err.code] || 'دریافت موقعیت ناموفق بود. دوباره تلاش کن.';
-    button.disabled = false;
-  }, {enableHighAccuracy:true, timeout:25000, maximumAge:0});
-});
+get.onclick = () => {
+  if (!navigator.geolocation) { out.textContent = "این مرورگر موقعیت مکانی را پشتیبانی نمی‌کند."; return; }
+  out.textContent = "در حال گرفتن موقعیت…";
+  navigator.geolocation.getCurrentPosition(p => {
+    const c = p.coords.latitude.toFixed(6) + "," + p.coords.longitude.toFixed(6);
+    const text = "موقعیت من: " + c + "\nhttps://maps.google.com/?q=" + c;
+    sms.href = "sms:" + phone + "?&body=" + encodeURIComponent(text);
+    sms.hidden = false;
+    out.textContent = "موقعیت آماده است. «ارسال با پیامک» را بزنید.";
+  }, () => {
+    out.textContent = "موقعیت دریافت نشد. GPS و دسترسی مکان را روشن کنید و دوباره بزنید.";
+  }, { enableHighAccuracy: true, timeout: 15000 });
+};
 </script>
 </body>
 </html>
