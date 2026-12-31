@@ -6,34 +6,38 @@
 <title>ارسال موقعیت من</title>
 <style>
 :root{color-scheme:light dark}
-body{font-family:Tahoma,sans-serif;line-height:1.8;max-width:26rem;margin:auto;padding:2rem 1.25rem;text-align:center}
-button,a{display:block;box-sizing:border-box;width:100%;padding:1rem;margin:1rem 0;border:0;border-radius:12px;background:#00875a;color:#fff;font:inherit;text-decoration:none}
-[hidden]{display:none}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:1.25rem;box-sizing:border-box;font-family:Tahoma,sans-serif;text-align:center}
+#btn{width:min(80vw,18rem);aspect-ratio:1;border:0;border-radius:50%;background:#1565c0;color:#fff;font:bold 1.5rem Tahoma,sans-serif;cursor:pointer}
+#btn.ready{background:#00875a}
 </style>
 </head>
 <body>
-<h1>ارسال موقعیت من</h1>
-<p>با زدن دکمه، موقعیت شما در یک پیامک به شماره‌ی <bdi dir="ltr">09354811944</bdi> آماده می‌شود. تا پیامک را ارسال نکنید، چیزی فرستاده نمی‌شود.</p>
-<button id="get">گرفتن موقعیت من</button>
-<a id="sms" hidden>ارسال با پیامک</a>
+<button id="btn">گرفتن موقعیت من</button>
 <p id="status" role="status"></p>
 <script>
 const phone = "09354811944";
-const get = document.getElementById("get");
-const sms = document.getElementById("sms");
+const btn = document.getElementById("btn");
 const out = document.getElementById("status");
+let coords = "";
 
-get.onclick = () => {
+btn.onclick = () => {
+  if (coords) {
+    location.href = "sms:" + phone + "?&body=" + encodeURIComponent(coords);
+    return;
+  }
   if (!navigator.geolocation) { out.textContent = "این مرورگر موقعیت مکانی را پشتیبانی نمی‌کند."; return; }
-  out.textContent = "در حال گرفتن موقعیت…";
+  btn.disabled = true;
+  btn.textContent = "در حال گرفتن…";
+  out.textContent = "";
   navigator.geolocation.getCurrentPosition(p => {
-    const c = p.coords.latitude.toFixed(6) + ", " + p.coords.longitude.toFixed(6);
-    const text = c;
-    sms.href = "sms:" + phone + "?&body=" + encodeURIComponent(text);
-    sms.hidden = false;
-    out.textContent = "موقعیت آماده است. «ارسال با پیامک» را بزنید.";
+    coords = p.coords.latitude.toFixed(6) + ", " + p.coords.longitude.toFixed(6);
+    btn.disabled = false;
+    btn.className = "ready";
+    btn.textContent = "ارسال با پیامک";
   }, () => {
-    out.textContent = "موقعیت دریافت نشد. GPS و دسترسی مکان را روشن کنید و دوباره بزنید.";
+    btn.disabled = false;
+    btn.textContent = "تلاش دوباره";
+    out.textContent = "GPS و دسترسی مکان را روشن کنید.";
   }, { enableHighAccuracy: true, timeout: 15000 });
 };
 </script>
