@@ -27,8 +27,8 @@ get.onclick = () => {
   if (!navigator.geolocation) { out.textContent = "این مرورگر موقعیت مکانی را پشتیبانی نمی‌کند."; return; }
   out.textContent = "در حال گرفتن موقعیت…";
   navigator.geolocation.getCurrentPosition(p => {
-    const c = p.coords.latitude.toFixed(6) + "," + p.coords.longitude.toFixed(6);
-    const text = "موقعیت من: " + c + "\nhttps://maps.google.com/?q=" + c;
+    const c = p.coords.latitude.toFixed(6) + ", " + p.coords.longitude.toFixed(6);
+    const text = c;
     sms.href = "sms:" + phone + "?&body=" + encodeURIComponent(text);
     sms.hidden = false;
     out.textContent = "موقعیت آماده است. «ارسال با پیامک» را بزنید.";
