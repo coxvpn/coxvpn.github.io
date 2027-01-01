@@ -3,35 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>ارسال موقعیت من</title>
+<!-- location-page v2027-01-01-2 small-rect-button -->
 <style>
-:root{color-scheme:light dark}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;padding:1.25rem;box-sizing:border-box;font-family:Tahoma,sans-serif;text-align:center;background:#111;color:#fff}
-h1{font-size:2rem;margin:0;line-height:1.6}
-p{font-size:1.35rem;line-height:1.9;margin:0;max-width:32rem}
-#btn{width:min(58vw,13rem);aspect-ratio:1;border:6px solid #64b5f6;border-radius:50%;background:#1565c0;color:#fff;font:bold 1.55rem/1.6 Tahoma,sans-serif;cursor:pointer;padding:.75rem;box-shadow:0 6px 16px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#btn.pressed:not(:disabled){background:#0d47a1;border-color:#fff;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#111;color:#fff;font-family:Tahoma,sans-serif}
+body{padding:48px 20px 24px;text-align:center}
+h1{font-size:28px;line-height:1.6;margin:0 0 14px;font-weight:bold}
+p{font-size:19px;line-height:1.9;margin:0 auto 26px;max-width:420px}
+#btn{display:block;margin:0 auto;width:230px;max-width:78vw;height:62px;border:3px solid #64b5f6;border-radius:16px;background:#1565c0;color:#fff;font:bold 20px Tahoma,sans-serif;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#btn.pressed:not(:disabled){background:#0d47a1;border-color:#fff}
 #btn:disabled{opacity:.75}
-#btn.ready{background:#00875a}
-#status{font-size:1.3rem;min-height:2.5rem}
+#btn.ready{background:#00875a;border-color:#66d9a5}
+#status{font-size:18px;line-height:1.8;height:72px;margin:22px auto 0;max-width:420px}
+#ver{font-size:13px;color:#888;margin-top:10px}
 </style>
 </head>
 <body>
 <h1>ارسال موقعیت</h1>
 <p>فقط دکمه آبی را بزنید.<br>بعد در صفحه پیامک، دکمه ارسال را بزنید.</p>
-<button id="btn">موقعیت من<br>را بفرست</button>
-<p id="status" role="status"></p>
+<button id="btn">موقعیت من را بفرست</button>
+<div id="status" role="status"></div>
+<div id="ver">نسخه ۲</div>
 <script>
 const phone = "09354811944";
 const btn = document.getElementById("btn");
 const out = document.getElementById("status");
-btn.addEventListener("pointerdown", e => {
+btn.addEventListener("pointerdown", function(){
   btn.classList.add("pressed");
   try { if (navigator.vibrate) navigator.vibrate(60); } catch (_) {}
 });
-["pointerup","pointercancel","pointerleave"].forEach(ev =>
-  btn.addEventListener(ev, () => btn.classList.remove("pressed")));
-btn.onclick = () => {
+["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+  btn.addEventListener(ev, function(){ btn.classList.remove("pressed"); });
+});
+btn.onclick = function(){
   if (!navigator.geolocation) {
     out.textContent = "این گوشی موقعیت مکانی را پشتیبانی نمی‌کند.";
     return;
@@ -39,21 +47,20 @@ btn.onclick = () => {
   btn.disabled = true;
   btn.textContent = "صبر کنید…";
   out.textContent = "در حال پیدا کردن موقعیت شما…";
-  navigator.geolocation.getCurrentPosition(p => {
+  navigator.geolocation.getCurrentPosition(function(p){
     const lat = p.coords.latitude.toFixed(6);
     const lng = p.coords.longitude.toFixed(6);
-    const text =
-      lat + ", " + lng +
-      "\n\nhttps://maps.google.com/?q=" + lat + "," + lng;
+    const text = lat + ", " + lng + "\n\nhttps://maps.google.com/?q=" + lat + "," + lng;
     btn.className = "ready";
     btn.textContent = "باز کردن پیامک…";
     out.textContent = "موقعیت پیدا شد. حالا دکمه ارسال پیامک را بزنید.";
     location.href = "sms:" + phone + "?&body=" + encodeURIComponent(text);
-    setTimeout(() => {
+    setTimeout(function(){
       btn.disabled = false;
+      btn.className = "";
       btn.textContent = "دوباره بفرست";
     }, 1500);
-  }, err => {
+  }, function(err){
     btn.disabled = false;
     btn.className = "";
     btn.textContent = "تلاش دوباره";
