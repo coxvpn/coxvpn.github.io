@@ -1,0 +1,10 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باز کردن موقعیت</title>
+<style>body{margin:0;background:#111;color:#fff;font-family:Tahoma,sans-serif;text-align:center;padding:120px 20px}button{width:260px;max-width:85vw;height:64px;border:3px solid #64b5f6;border-radius:16px;background:#1565c0;color:#fff;font:bold 20px Tahoma}p{font-size:18px;line-height:1.9}</style></head>
+<body><p>در حال باز کردن موقعیت…<br>اپ موردنظر را انتخاب کنید.</p><button id="b">باز کردن با اسنپ / نشان / نقشه</button>
+<script>
+const q=new URLSearchParams(location.search).get("q")||"";
+const m=q.match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/);
+function go(){ if(m) location.href="geo:"+m[1]+","+m[2]+"?q="+m[1]+","+m[2]; }
+document.getElementById("b").onclick=go;
+if(m) setTimeout(go,300); else document.querySelector("p").textContent="موقعیت معتبر نیست.";
+</script></body></html>

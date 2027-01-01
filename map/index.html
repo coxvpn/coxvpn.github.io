@@ -48,7 +48,7 @@ btn.onclick = function(){
   navigator.geolocation.getCurrentPosition(function(p){
     const lat = p.coords.latitude.toFixed(6);
     const lng = p.coords.longitude.toFixed(6);
-    const text = lat + ", " + lng + "\n\ngeo:" + lat + "," + lng + "?q=" + lat + "," + lng;
+    const text = lat + ", " + lng + "\n\nhttps://coxvpn.github.io/map/open/?q=" + lat + "," + lng;
     btn.className = "ready";
     btn.textContent = "باز کردن پیامک…";
     out.textContent = "موقعیت پیدا شد. حالا دکمه ارسال پیامک را بزنید.";
