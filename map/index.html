@@ -35,11 +35,9 @@ btn.onclick = () => {
   navigator.geolocation.getCurrentPosition(p => {
     const lat = p.coords.latitude.toFixed(6);
     const lng = p.coords.longitude.toFixed(6);
-    const acc = Math.round(p.coords.accuracy);
     const text =
-      "موقعیت من:\n" + lat + ", " + lng +
-      "\nدقت: حدود " + acc + " متر" +
-      "\nhttps://maps.google.com/?q=" + lat + "," + lng;
+      lat + ", " + lng +
+      "\n\nhttps://maps.google.com/?q=" + lat + "," + lng;
     btn.className = "ready";
     btn.textContent = "باز کردن پیامک…";
     out.textContent = "موقعیت پیدا شد. حالا دکمه ارسال پیامک را بزنید.";
